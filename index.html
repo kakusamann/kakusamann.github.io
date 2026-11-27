@@ -20,7 +20,7 @@
       "name": "郭钰东",
       "alternateName": "Guo Yudong",
       "jobTitle": "博士研究生",
-      "description": "中山大学环境科学专业博士研究生，研究电池生命周期评价、生命周期清单知识图谱与环境影响评估，发表期刊论文 11 篇，申请发明专利 3 项。",
+      "description": "中山大学环境科学专业博士研究生，研究知识图谱、生命周期评价与碳足迹，发表期刊论文 11 篇，发明专利 3 项（1 项已授权）。",
       "email": "kakusannnn@163.com",
       "affiliation": {
         "@type": "CollegeOrUniversity",
@@ -32,11 +32,11 @@
       ],
       "sameAs": ["https://www.researchgate.net/profile/Guo-Yudong"],
       "knowsAbout": [
-        "生命周期评价（LCA）",
-        "电池碳足迹",
-        "生命周期清单知识图谱",
-        "知识图谱嵌入",
-        "不确定性分析"
+        "知识图谱",
+        "图学习算法",
+        "生命周期评价",
+        "碳足迹",
+        "动态生命周期环境影响预测"
       ]
     }
   </script>
@@ -64,13 +64,13 @@
        1. 论文：复制一整段 <article class="pub"> ... </article>
           data-category 可选 first / coauthor，对应筛选按钮
        2. 专利：复制一整段 <article class="patent"> ... </article>
-       3. 头像：已使用 avatar.jpg（由简历提取），替换同名文件即可
-       4. 外链集中在论文的 Google Scholar、专利的 Google Patents 与 ResearchGate
+       3. 外链集中在论文的 DOI / Google Scholar、专利的 Google Patents
        ============================================================ */
 
     :root {
       --bg: #f6f4ee;
       --bg-elev: #fbfaf6;
+      --bg-sunk: #ece8de;
       --ink: #1c1b18;
       --ink-soft: #55524b;
       --ink-faint: #6f6a61;
@@ -82,14 +82,17 @@
       --glow: rgba(11, 110, 79, .075);
       --header-bg: rgba(246, 244, 238, .84);
       --shadow: 0 18px 50px -30px rgba(28, 27, 24, .38);
-      --wrap: 1120px;
-      --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", SimSun, serif;
-      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      --wrap: 1080px;
+      --font-serif: "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+      --font-sans: "Source Han Sans SC", "Noto Sans CJK SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+      --ease: cubic-bezier(.22, .61, .36, 1);
     }
 
     html[data-theme="dark"] {
       --bg: #111411;
       --bg-elev: #171b17;
+      --bg-sunk: #0d100e;
       --ink: #e9e7df;
       --ink-soft: #b6b1a6;
       --ink-faint: #8f8a80;
@@ -109,14 +112,14 @@
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 96px;
+      scroll-padding-top: 88px;
     }
 
     body {
       margin: 0;
       font-family: var(--font-sans);
-      font-size: 16px;
-      line-height: 1.7;
+      font-size: 15.5px;
+      line-height: 1.8;
       color: var(--ink);
       background:
         radial-gradient(900px 520px at 88% -8%, var(--glow), transparent 70%),
@@ -125,6 +128,7 @@
       background-attachment: fixed;
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
+      font-feature-settings: "kern", "liga", "palt";
     }
 
     ::selection {
@@ -158,7 +162,7 @@
       left: 16px;
       z-index: 100;
       padding: 10px 16px;
-      border-radius: 8px;
+      border-radius: 6px;
       background: var(--ink);
       color: var(--bg);
       font-size: 13px;
@@ -176,15 +180,15 @@
       z-index: 50;
       border-bottom: 1px solid var(--line);
       background: var(--header-bg);
-      -webkit-backdrop-filter: blur(14px);
-      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px) saturate(1.1);
+      backdrop-filter: blur(14px) saturate(1.1);
     }
 
     .header-inner {
       display: flex;
       align-items: center;
       gap: 28px;
-      min-height: 72px;
+      min-height: 64px;
     }
 
     .brand {
@@ -196,24 +200,22 @@
       flex-shrink: 0;
     }
 
-    .brand-mark {
-      display: grid;
-      place-items: center;
-      width: 34px;
-      height: 34px;
-      border: 1px solid var(--line-strong);
-      border-radius: 50%;
-      background: var(--bg-elev);
+    .brand-tagline {
       color: var(--accent);
-      font-family: var(--font-serif);
-      font-size: 15px;
-      line-height: 1;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      white-space: nowrap;
     }
 
-    .brand-name {
-      font-size: 14px;
-      font-weight: 650;
-      letter-spacing: .03em;
+    .brand-tagline-cn {
+      margin-left: 10px;
+      color: var(--ink-soft);
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: .12em;
+      text-transform: none;
     }
 
     .nav {
@@ -227,6 +229,7 @@
       position: relative;
       color: var(--ink-soft);
       font-size: 13.5px;
+      letter-spacing: .02em;
       text-decoration: none;
       transition: color .2s ease;
     }
@@ -238,10 +241,10 @@
       bottom: -7px;
       left: 0;
       height: 1px;
-      background: var(--accent);
+      background: currentColor;
       transform: scaleX(0);
       transform-origin: left;
-      transition: transform .2s ease;
+      transition: transform .25s var(--ease);
     }
 
     .nav a:hover,
@@ -253,27 +256,26 @@
     .theme-toggle {
       display: grid;
       place-items: center;
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       padding: 0;
       border: 1px solid var(--line);
       border-radius: 50%;
-      background: var(--bg-elev);
+      background: transparent;
       color: var(--ink-soft);
       cursor: pointer;
       flex-shrink: 0;
-      transition: color .2s ease, border-color .2s ease, transform .2s ease;
+      transition: color .2s ease, border-color .2s ease;
     }
 
     .theme-toggle:hover {
       color: var(--ink);
       border-color: var(--line-strong);
-      transform: rotate(8deg);
     }
 
     .theme-toggle svg {
-      width: 17px;
-      height: 17px;
+      width: 16px;
+      height: 16px;
     }
 
     .theme-toggle .icon-sun { display: none; }
@@ -285,59 +287,59 @@
     .hero-section { border-bottom: 1px solid var(--line); }
 
     .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 1.45fr) minmax(250px, .65fr);
-      gap: clamp(40px, 7vw, 96px);
-      align-items: center;
-      padding-top: clamp(64px, 9vw, 112px);
-      padding-bottom: clamp(64px, 8vw, 100px);
+      display: block;
+      padding-top: clamp(72px, 10vw, 128px);
+      padding-bottom: clamp(48px, 6vw, 80px);
     }
 
     .eyebrow {
       display: flex;
       align-items: center;
       gap: 10px;
-      margin: 0 0 16px;
+      margin: 0 0 14px;
       color: var(--accent);
       font-size: 11px;
-      font-weight: 700;
-      letter-spacing: .18em;
+      font-weight: 600;
+      letter-spacing: .2em;
       line-height: 1.4;
       text-transform: uppercase;
     }
 
     .eyebrow-index {
       color: var(--ink-faint);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
       font-variant-numeric: tabular-nums;
-      letter-spacing: .08em;
+      letter-spacing: .06em;
     }
 
     .hero h1 {
-      margin: 0 0 18px;
+      margin: 0 0 16px;
       font-family: var(--font-serif);
-      font-size: clamp(3rem, 7vw, 5.6rem);
-      font-weight: 600;
-      letter-spacing: -.035em;
-      line-height: 1.02;
+      font-size: clamp(3.2rem, 7.5vw, 6rem);
+      font-weight: 500;
+      letter-spacing: .06em;
+      line-height: 1.05;
     }
 
     .hero-en {
       display: block;
-      margin-top: 16px;
+      margin-top: 14px;
       color: var(--ink-faint);
       font-family: var(--font-sans);
-      font-size: clamp(10px, 1.2vw, 14px);
-      font-weight: 650;
-      letter-spacing: .3em;
+      font-size: clamp(10px, 1.1vw, 12.5px);
+      font-weight: 500;
+      letter-spacing: .42em;
       line-height: 1.4;
       text-transform: uppercase;
     }
 
     .role {
       margin: 0 0 2px;
-      font-size: 17px;
-      font-weight: 600;
-      letter-spacing: .01em;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 500;
+      letter-spacing: .06em;
     }
 
     .affiliation {
@@ -347,11 +349,12 @@
     }
 
     .bio {
-      max-width: 60ch;
+      max-width: none;
+      text-wrap: pretty;
       margin: 24px 0 0;
       color: var(--ink-soft);
-      font-size: 15.5px;
-      line-height: 1.85;
+      font-size: 15px;
+      line-height: 2;
     }
 
     .tbd {
@@ -361,32 +364,42 @@
     }
 
     .mini-label {
-      margin: 26px 0 0;
+      margin: 28px 0 0;
       color: var(--ink-faint);
       font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: .16em;
+      font-weight: 600;
+      letter-spacing: .2em;
       text-transform: uppercase;
     }
 
     .interests {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin: 10px 0 0;
+      gap: 10px;
+      margin: 12px 0 0;
       padding: 0;
       list-style: none;
     }
 
     .interests li {
-      padding: 5px 11px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      background: var(--bg-elev);
+      padding: 4px 0;
       color: var(--ink-soft);
-      font-size: 12.5px;
-      line-height: 1.5;
+      font-size: 13px;
+      line-height: 1.6;
+      letter-spacing: .04em;
     }
+
+    .interests li + li::before {
+      content: "·";
+      margin-right: 10px;
+      color: var(--line-strong);
+    }
+
+    .interests li + li {
+      margin-left: 0;
+    }
+
+    .interests li + li::before { margin-left: 0; }
 
     .hero-links {
       display: flex;
@@ -452,72 +465,15 @@
       letter-spacing: .04em;
     }
 
-    .portrait {
-      position: relative;
-      justify-self: end;
-      width: min(100%, 300px);
-      margin: 0;
-      isolation: isolate;
-    }
-
-    .portrait-frame {
-      position: relative;
-      display: grid;
-      place-items: center;
-      aspect-ratio: 4 / 5;
-      overflow: hidden;
-      border: 1px solid var(--line-strong);
-      border-radius: 160px 160px 18px 18px;
-      background:
-        radial-gradient(circle at 50% 28%, var(--accent-soft), transparent 62%),
-        linear-gradient(155deg, var(--bg-elev), var(--bg));
-      box-shadow: 16px 16px 0 -1px var(--bg), 16px 16px 0 0 var(--line);
-    }
-
-    .portrait-monogram {
-      color: var(--accent);
-      font-family: var(--font-serif);
-      font-size: clamp(5.5rem, 13vw, 8.5rem);
-      font-weight: 600;
-      line-height: 1;
-      opacity: .9;
-      transform: translateY(-6px);
-    }
-
-    .portrait-frame img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: 50% 20%;
-    }
-
-    .portrait-tag {
-      position: absolute;
-      right: 0;
-      bottom: 18px;
-      left: 0;
-      color: var(--ink-faint);
-      font-size: 9.5px;
-      font-weight: 700;
-      letter-spacing: .24em;
-      text-align: center;
-      text-transform: uppercase;
-    }
-
-    .portrait figcaption {
-      margin-top: 16px;
-      color: var(--ink-faint);
-      font-size: 10.5px;
-      letter-spacing: .16em;
-      text-align: center;
-      text-transform: uppercase;
-    }
+    .portrait,
+    .portrait-frame,
+    .portrait-monogram,
+    .portrait-tag { display: none; }
 
     /* ---------- Sections ---------- */
 
     .section {
-      padding: clamp(56px, 8vw, 96px) 0;
+      padding: clamp(64px, 8vw, 104px) 0;
       border-top: 1px solid var(--line);
     }
 
@@ -528,23 +484,24 @@
       align-items: flex-end;
       justify-content: space-between;
       gap: 24px;
-      margin-bottom: 34px;
+      margin-bottom: 36px;
     }
 
     .section-head h2 {
       margin: 0;
       font-family: var(--font-serif);
-      font-size: clamp(2rem, 3.5vw, 2.8rem);
-      font-weight: 600;
-      letter-spacing: -.025em;
-      line-height: 1.1;
+      font-size: clamp(2rem, 3.4vw, 2.7rem);
+      font-weight: 500;
+      letter-spacing: .04em;
+      line-height: 1.15;
     }
 
     .section-note {
-      margin: 0 0 6px;
+      margin: 0 0 8px;
       color: var(--ink-faint);
-      font-size: 12.5px;
+      font-size: 12px;
       font-variant-numeric: tabular-nums;
+      letter-spacing: .02em;
       white-space: nowrap;
     }
 
@@ -554,14 +511,14 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .filter {
       appearance: none;
-      padding: 7px 13px;
+      padding: 6px 12px;
       border: 1px solid var(--line);
-      border-radius: 999px;
+      border-radius: 4px;
       background: transparent;
       color: var(--ink-soft);
       font: inherit;
@@ -583,34 +540,37 @@
     }
 
     .filter span {
-      margin-left: 3px;
+      margin-left: 4px;
       color: var(--ink-faint);
+      font-family: var(--font-mono);
+      font-size: 11px;
       font-variant-numeric: tabular-nums;
     }
 
     .filter.is-active span {
       color: var(--bg);
-      opacity: .72;
+      opacity: .7;
     }
 
     .pub-list { display: flex; flex-direction: column; }
 
     .pub {
       display: grid;
-      grid-template-columns: 92px minmax(0, 1fr);
-      gap: 24px;
-      padding: 28px 0;
+      grid-template-columns: 72px minmax(0, 1fr);
+      gap: 28px;
+      padding: 30px 0;
       border-bottom: 1px solid var(--line);
     }
 
     .pub:first-child { border-top: 1px solid var(--line); }
 
     .pub-year {
-      padding-top: 2px;
+      padding-top: 5px;
       color: var(--ink-faint);
-      font-family: var(--font-serif);
-      font-size: 19px;
+      font-family: var(--font-mono);
+      font-size: 12px;
       font-variant-numeric: tabular-nums;
+      letter-spacing: .04em;
       line-height: 1.4;
     }
 
@@ -618,47 +578,42 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 6px 12px;
+      gap: 6px 14px;
     }
 
     .tag {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 0;
       color: var(--accent);
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: .1em;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .12em;
       line-height: 1.4;
       text-transform: uppercase;
     }
 
-    .tag::before {
-      content: "";
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: currentColor;
-    }
+    .tag::before { content: none; }
 
     .pub-role {
       color: var(--ink-faint);
       font-size: 11.5px;
+      letter-spacing: .02em;
     }
 
     .pub-title {
       margin: 8px 0 6px;
       font-family: var(--font-serif);
-      font-size: clamp(1.22rem, 2vw, 1.48rem);
+      font-size: clamp(1.15rem, 1.8vw, 1.35rem);
       font-weight: 600;
-      letter-spacing: -.012em;
-      line-height: 1.38;
+      letter-spacing: .005em;
+      line-height: 1.45;
     }
 
     .pub-authors {
       margin: 0;
       color: var(--ink-soft);
-      font-size: 13.5px;
+      font-size: 13px;
       line-height: 1.7;
     }
 
@@ -668,17 +623,22 @@
     }
 
     .pub-venue {
-      margin: 3px 0 0;
+      margin: 2px 0 0;
       color: var(--ink-faint);
-      font-size: 13px;
+      font-size: 12.5px;
       line-height: 1.6;
+    }
+
+    .pub-venue strong {
+      color: var(--ink-soft);
+      font-weight: 600;
     }
 
     .pub-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 7px 16px;
-      margin-top: 13px;
+      gap: 7px 18px;
+      margin-top: 12px;
     }
 
     .pub-links a,
@@ -686,6 +646,8 @@
       padding-bottom: 1px;
       color: var(--ink-soft);
       font-size: 12px;
+      font-family: var(--font-mono);
+      letter-spacing: .02em;
       line-height: 1.5;
       text-decoration: none;
       border-bottom: 1px solid var(--line);
@@ -705,13 +667,13 @@
 
     /* 论文要点：左侧细线，避免与正文抢视觉 */
     .pub-contrib {
-      max-width: 72ch;
+      max-width: 76ch;
       margin: 12px 0 0;
       padding-left: 14px;
-      border-left: 2px solid var(--accent-soft);
+      border-left: 2px solid var(--line-strong);
       color: var(--ink-soft);
-      font-size: 13px;
-      line-height: 1.75;
+      font-size: 12.8px;
+      line-height: 1.8;
     }
 
     /* ---------- Patents ---------- */
@@ -720,19 +682,19 @@
 
     .patent {
       display: grid;
-      grid-template-columns: 64px minmax(0, 1fr);
-      gap: 24px;
-      padding: 30px 0;
+      grid-template-columns: 56px minmax(0, 1fr);
+      gap: 28px;
+      padding: 32px 0;
       border-bottom: 1px solid var(--line);
     }
 
     .patent:first-child { border-top: 1px solid var(--line); }
 
     .patent-index {
-      padding-top: 4px;
+      padding-top: 5px;
       color: var(--ink-faint);
-      font-family: var(--font-serif);
-      font-size: 15px;
+      font-family: var(--font-mono);
+      font-size: 12px;
       font-variant-numeric: tabular-nums;
       letter-spacing: .04em;
     }
@@ -747,14 +709,14 @@
     .patent-status {
       display: inline-flex;
       align-items: center;
-      padding: 3px 9px;
+      padding: 2px 8px;
       border: 1px solid var(--line-strong);
-      border-radius: 999px;
+      border-radius: 3px;
       color: var(--ink-soft);
       font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: .08em;
-      line-height: 1.5;
+      font-weight: 500;
+      letter-spacing: .06em;
+      line-height: 1.6;
       text-transform: uppercase;
     }
 
@@ -771,40 +733,42 @@
     }
 
     .patent-title {
-      margin: 9px 0 6px;
+      margin: 10px 0 6px;
       font-family: var(--font-serif);
-      font-size: clamp(1.18rem, 1.9vw, 1.42rem);
+      font-size: clamp(1.12rem, 1.7vw, 1.3rem);
       font-weight: 600;
-      letter-spacing: -.012em;
-      line-height: 1.4;
+      letter-spacing: .005em;
+      line-height: 1.45;
     }
 
     .patent-meta {
       margin: 0;
       color: var(--ink-faint);
       font-size: 12.5px;
-      line-height: 1.6;
+      line-height: 1.7;
     }
 
     .patent-desc {
-      max-width: 74ch;
+      max-width: 76ch;
       margin: 12px 0 0;
       color: var(--ink-soft);
-      font-size: 13.5px;
-      line-height: 1.78;
+      font-size: 13.2px;
+      line-height: 1.8;
     }
 
     .patent-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 7px 16px;
-      margin-top: 13px;
+      gap: 7px 18px;
+      margin-top: 12px;
     }
 
     .patent-links a {
       padding-bottom: 1px;
       color: var(--ink-soft);
+      font-family: var(--font-mono);
       font-size: 12px;
+      letter-spacing: .02em;
       line-height: 1.5;
       text-decoration: none;
       border-bottom: 1px solid var(--line);
@@ -820,7 +784,7 @@
       margin: 24px 0 0;
       padding: 28px;
       border: 1px dashed var(--line-strong);
-      border-radius: 12px;
+      border-radius: 4px;
       color: var(--ink-faint);
       font-size: 13.5px;
       text-align: center;
@@ -845,7 +809,7 @@
       margin: 0;
       font-family: var(--font-serif);
       font-size: 1.35rem;
-      font-weight: 600;
+      font-weight: 500;
       letter-spacing: -.01em;
     }
 
@@ -861,28 +825,30 @@
 
     .timeline-item {
       display: grid;
-      grid-template-columns: 140px minmax(0, 1fr);
-      gap: 24px;
-      padding: 22px 0;
+      grid-template-columns: 132px minmax(0, 1fr);
+      gap: 28px;
+      padding: 24px 0;
       border-top: 1px solid var(--line);
     }
 
     .timeline-item:last-child { border-bottom: 1px solid var(--line); }
 
     .timeline-date {
-      padding-top: 3px;
+      padding-top: 4px;
       color: var(--ink-faint);
-      font-size: 12px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
       font-variant-numeric: tabular-nums;
+      letter-spacing: .02em;
       line-height: 1.6;
     }
 
     .timeline-kicker {
       margin: 0 0 4px;
       color: var(--accent);
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: .08em;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .12em;
       text-transform: uppercase;
     }
 
@@ -890,9 +856,19 @@
       margin: 0;
       font-family: var(--font-serif);
       font-size: 1.2rem;
-      font-weight: 600;
-      letter-spacing: -.008em;
-      line-height: 1.45;
+      font-weight: 500;
+      letter-spacing: .02em;
+      line-height: 1.5;
+    }
+
+    .timeline-note {
+      margin-left: 10px;
+      color: var(--ink-faint);
+      font-family: var(--font-serif);
+      font-size: 12px;
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: 0;
     }
 
     .timeline-place {
@@ -926,34 +902,34 @@
       gap: 1px;
       overflow: hidden;
       border: 1px solid var(--line);
-      border-radius: 16px;
+      border-radius: 4px;
       background: var(--line);
     }
 
     .output-card {
       display: flex;
       flex-direction: column;
-      min-height: 205px;
-      padding: clamp(22px, 3vw, 30px);
+      min-height: 0;
+      padding: clamp(24px, 3vw, 34px);
       background: var(--bg-elev);
       transition: background .2s ease;
     }
 
-    .output-card:hover { background: var(--bg); }
+    .output-card:hover { background: var(--bg-elev); }
 
     .output-top {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
       gap: 16px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .output-type {
       color: var(--accent);
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: .12em;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .18em;
       text-transform: uppercase;
     }
 
@@ -968,7 +944,7 @@
       margin: 0 0 8px;
       font-family: var(--font-serif);
       font-size: 1.32rem;
-      font-weight: 600;
+      font-weight: 500;
       letter-spacing: -.01em;
       line-height: 1.4;
     }
@@ -991,8 +967,8 @@
 
     .output-count {
       color: var(--ink-faint);
-      font-family: var(--font-serif);
-      font-size: 14px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
       font-variant-numeric: tabular-nums;
     }
 
@@ -1030,8 +1006,8 @@
       margin: 0;
       color: var(--ink);
       font-size: 13.5px;
-      font-weight: 600;
-      line-height: 1.55;
+      font-weight: 500;
+      line-height: 1.6;
     }
 
     .record-meta {
@@ -1039,7 +1015,7 @@
       margin-top: 2px;
       color: var(--ink-faint);
       font-size: 11.5px;
-      line-height: 1.55;
+      line-height: 1.6;
     }
 
     .record-list--two {
@@ -1052,6 +1028,27 @@
       padding-top: 0;
       border-top: 0;
     }
+
+    .output-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 0 40px;
+      align-items: start;
+    }
+
+    .output-col + .output-col {
+      padding-left: 40px;
+      border-left: 1px solid var(--line);
+    }
+
+    .output-col .record-list { gap: 14px; }
+
+    .output-col .record-list li {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+    }
+
+    .output-col .output-title { margin-bottom: 14px; font-size: 1.18rem; }
 
     .skill-groups {
       display: grid;
@@ -1087,30 +1084,19 @@
       overflow: hidden;
       padding: clamp(30px, 5vw, 56px);
       border: 1px solid var(--line);
-      border-radius: 20px;
+      border-radius: 4px;
       background: var(--bg-elev);
-      box-shadow: var(--shadow);
+      box-shadow: none;
     }
 
-    .contact-card::after {
-      content: "@";
-      position: absolute;
-      right: -18px;
-      bottom: -92px;
-      color: var(--accent);
-      font-family: var(--font-serif);
-      font-size: 270px;
-      line-height: 1;
-      opacity: .055;
-      pointer-events: none;
-    }
+    .contact-card::after { content: none; }
 
     .contact-card h2 {
       margin: 0 0 12px;
       font-family: var(--font-serif);
       font-size: clamp(1.9rem, 3vw, 2.5rem);
-      font-weight: 600;
-      letter-spacing: -.025em;
+      font-weight: 500;
+      letter-spacing: .04em;
       line-height: 1.15;
     }
 
@@ -1126,27 +1112,53 @@
       z-index: 1;
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
-      gap: 14px;
+      align-items: stretch;
+      gap: 10px;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      padding: 12px 20px;
-      border-radius: 999px;
-      background: var(--ink);
-      color: var(--bg);
-      font-size: 13.5px;
-      font-weight: 600;
+      padding: 12px 18px;
+      border: 1px solid var(--ink);
+      border-radius: 4px;
+      background: transparent;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: .01em;
       text-decoration: none;
-      transition: opacity .2s ease, transform .2s ease;
+      transition: color .2s ease, background .2s ease;
+    }
+
+    .btn-copy {
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .copy-hint {
+      margin-left: auto;
+      padding-left: 10px;
+      border-left: 1px solid var(--line);
+      color: var(--ink-faint);
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      font-weight: 400;
+      letter-spacing: .1em;
+      transition: color .2s ease;
     }
 
     .btn:hover {
-      opacity: .9;
-      transform: translateY(-2px);
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    .btn:hover .copy-hint {
+      border-left-color: var(--line-strong);
+      color: var(--bg);
+      opacity: .7;
     }
 
     .contact-note {
@@ -1174,13 +1186,15 @@
       padding: 28px 0 40px;
       border-top: 1px solid var(--line);
       color: var(--ink-faint);
-      font-size: 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: .08em;
     }
 
     .footer-inner {
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
+      justify-content: center;
       gap: 8px 24px;
     }
 
@@ -1189,17 +1203,14 @@
     /* ---------- Entrance ---------- */
 
     @media (prefers-reduced-motion: no-preference) {
-      .hero-copy,
-      .portrait {
-        animation: rise .7s cubic-bezier(.2, .7, .2, 1) both;
+      .hero-copy {
+        animation: rise .8s var(--ease) both;
       }
-
-      .portrait { animation-delay: .1s; }
 
       @keyframes rise {
         from {
           opacity: 0;
-          transform: translateY(14px);
+          transform: translateY(12px);
         }
         to {
           opacity: 1;
@@ -1211,16 +1222,6 @@
     /* ---------- Responsive ---------- */
 
     @media (max-width: 860px) {
-      .hero {
-        grid-template-columns: 1fr;
-        gap: 48px;
-      }
-
-      .portrait {
-        justify-self: start;
-        width: min(230px, 64vw);
-      }
-
       .section-head {
         align-items: flex-start;
         flex-direction: column;
@@ -1231,13 +1232,16 @@
     }
 
     @media (max-width: 720px) {
-      html { scroll-padding-top: 132px; }
+      html { scroll-padding-top: 128px; }
 
       .header-inner {
         flex-wrap: wrap;
         gap: 10px 16px;
-        padding-block: 13px;
+        padding-block: 12px;
       }
+
+      .brand-tagline { font-size: 10px; letter-spacing: .14em; }
+      .brand-tagline-cn { margin-left: 8px; font-size: 11px; }
 
       .nav {
         order: 3;
@@ -1262,15 +1266,14 @@
       .pub {
         grid-template-columns: 1fr;
         gap: 6px;
-        padding: 24px 0;
+        padding: 26px 0;
       }
 
       .pub-year {
         padding-top: 0;
         color: var(--accent);
-        font-family: var(--font-sans);
+        font-weight: 600;
         font-size: 11px;
-        font-weight: 700;
         letter-spacing: .1em;
       }
 
@@ -1280,13 +1283,21 @@
       .patent {
         grid-template-columns: 1fr;
         gap: 6px;
-        padding: 26px 0;
+        padding: 28px 0;
       }
 
-      .patent-index { padding-top: 0; font-size: 12px; }
+      .patent-index { padding-top: 0; font-size: 11px; }
 
       .record-list--two,
       .skill-groups { grid-template-columns: 1fr; }
+
+      .output-split { grid-template-columns: 1fr; gap: 24px 0; }
+      .output-col + .output-col {
+        padding-left: 0;
+        padding-top: 24px;
+        border-left: 0;
+        border-top: 1px solid var(--line);
+      }
 
       .contact-card { grid-template-columns: 1fr; }
     }
@@ -1294,15 +1305,81 @@
     @media (max-width: 420px) {
       .hero h1 { font-size: clamp(2.65rem, 15vw, 3.5rem); }
 
-      .portrait-frame {
-        box-shadow: 10px 10px 0 -1px var(--bg), 10px 10px 0 0 var(--line);
-      }
-
       .filters { gap: 6px; }
 
       .filter {
         padding: 6px 10px;
         font-size: 12px;
+      }
+    }
+
+    /* ---------- Motion ---------- */
+
+    @media (prefers-reduced-motion: no-preference) {
+      @supports (animation-timeline: view()) {
+        .section-head,
+        .pub,
+        .patent,
+        .timeline-item,
+        .output-card,
+        .contact-card {
+          animation: view-rise linear both;
+          animation-timeline: view();
+          animation-range: entry 4% entry 62%;
+        }
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        .pub,
+        .patent {
+          position: relative;
+        }
+
+        .pub::before,
+        .patent::before {
+          content: "";
+          position: absolute;
+          top: 26px;
+          bottom: 26px;
+          left: -22px;
+          width: 2px;
+          background: var(--accent);
+          transform: scaleY(0);
+          transform-origin: top;
+          transition: transform .35s var(--ease);
+          opacity: .55;
+        }
+
+        .pub:hover::before,
+        .patent:hover::before { transform: scaleY(1); }
+
+        .patent-index,
+        .pub-year { transition: color .25s ease; }
+
+        .pub:hover .pub-year,
+        .patent:hover .patent-index { color: var(--accent); }
+
+        .timeline-item { transition: background .3s ease; }
+        .timeline-item:hover { background: var(--bg-elev); }
+
+        .theme-toggle svg { transition: transform .45s var(--ease); }
+        .theme-toggle:hover svg { transform: rotate(-18deg); }
+
+        .pub-links a,
+        .patent-links a { transition: color .2s ease, border-color .2s ease, transform .2s ease; }
+        .pub-links a:hover,
+        .patent-links a:hover { transform: translateY(-1px); }
+      }
+    }
+
+    @keyframes view-rise {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: none;
       }
     }
 
@@ -1327,7 +1404,6 @@
       .filters,
       .theme-toggle,
       .hero-links,
-      .portrait,
       .contact-actions,
       .site-footer { display: none !important; }
 
@@ -1351,8 +1427,6 @@
         box-shadow: none;
       }
 
-      .contact-card::after { display: none; }
-
       a { color: #000; text-decoration: none; }
     }
   </style>
@@ -1371,16 +1445,15 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="#about" title="返回顶部">
-        <span class="brand-mark" aria-hidden="true">郭</span>
-        <span class="brand-name">郭钰东</span>
+        <span class="brand-tagline">Academic Portfolio<span class="brand-tagline-cn">· 个人学术主页</span></span>
       </a>
 
       <nav class="nav" aria-label="主导航">
         <a href="#about" class="is-active">关于</a>
         <a href="#publications">论文</a>
         <a href="#patents">专利</a>
-        <a href="#experience">经历</a>
-        <a href="#outputs">荣誉</a>
+        <a href="#experience">教育</a>
+        <a href="#outputs">技能</a>
         <a href="#contact">联系</a>
       </nav>
 
@@ -1401,49 +1474,27 @@
     <section class="hero-section" id="about" aria-labelledby="hero-title">
       <div class="wrap hero">
         <div class="hero-copy">
-          <p class="eyebrow">Academic Portfolio · 个人学术主页</p>
-
           <h1 id="hero-title">
             郭钰东
             <span class="hero-en">Guo Yudong</span>
           </h1>
 
-          <p class="role">博士研究生 · 环境科学</p>
-          <p class="affiliation">中山大学 · 环境科学与工程学院</p>
+          <p class="role">中山大学　博士研究生</p>
 
           <p class="bio">
-            中山大学环境科学专业博士研究生，研究聚焦电池生命周期评价（LCA）、生命周期清单（LCI）知识图谱构建与环境影响评估智能化。目前发表期刊论文 11 篇（第一作者或共同第一作者 3 篇），申请发明专利 3 项，致力于将知识图谱、大语言模型与不确定性分析结合，提升电池产业链环境足迹评估的数据质量与效率。早期在华南师范大学从事量子点光催化与近红外探测研究，成果发表于 ACS Applied Materials &amp; Interfaces、Chemical Engineering Journal、Advanced Functional Materials 等期刊。
+            研究经历覆盖微纳材料器件设计、自然语言处理与符号智能，以及产品生命周期评价等多个领域。<br>当前研究主要聚焦能源电力产品的动态生命周期环境影响预测与优化。
           </p>
 
-          <p class="mini-label">研究兴趣</p>
+          <p class="mini-label">研究方向</p>
           <ul class="interests">
-            <li>生命周期评价（LCA）</li>
-            <li>电池碳足迹</li>
-            <li>生命周期清单知识图谱</li>
-            <li>AI for Environmental Science</li>
+            <li>知识图谱</li>
+            <li>图学习算法</li>
+            <li>生命周期评价</li>
+            <li>碳足迹</li>
           </ul>
 
-          <ul class="hero-stats">
-            <li><b>11</b><span>期刊论文</span></li>
-            <li><b>3</b><span>第一作者（含共一）</span></li>
-            <li><b>3</b><span>发明专利申请</span></li>
-          </ul>
-
-          <div class="hero-links">
-            <a href="mailto:kakusannnn@163.com">邮箱</a>
-            <a href="https://www.researchgate.net/profile/Guo-Yudong" target="_blank" rel="noopener noreferrer">ResearchGate</a>
-            <!-- 建好仓库后，把下面这行取消注释并填入主页地址
-            <a href="https://github.com/你的用户名" target="_blank" rel="noopener noreferrer">GitHub</a>
-            -->
-          </div>
         </div>
 
-        <figure class="portrait">
-          <div class="portrait-frame">
-            <img src="avatar.jpg" alt="郭钰东证件照" width="720" height="1026">
-          </div>
-          <figcaption>Environmental Science · PhD</figcaption>
-        </figure>
       </div>
     </section>
 
@@ -1455,7 +1506,6 @@
             <p class="eyebrow"><span class="eyebrow-index">01</span> Publications</p>
             <h2 id="publications-title">发表论文</h2>
           </div>
-          <p class="section-note">按年份倒序 · 共 <span id="pub-count">11</span> 篇 · 3 篇第一作者（含共同一作）· <a href="https://www.researchgate.net/profile/Guo-Yudong" target="_blank" rel="noopener noreferrer">ResearchGate</a></p>
         </div>
 
         <div class="filters" role="group" aria-label="按作者身份筛选">
@@ -1474,11 +1524,10 @@
               </div>
               <h3 class="pub-title">电池生命周期环境影响评估研究进展与人工智能应用</h3>
               <p class="pub-authors"><strong>郭钰东</strong>; 陈绍晴.</p>
-              <p class="pub-venue">《环境污染与防治》, 2026, 48(10).</p>
+              <p class="pub-venue"><strong>《环境污染与防治》</strong>, 2026, 48(10).</p>
               <p class="pub-contrib">检索 2020—2025 年 3951 篇文献，筛选出 226 篇电池 LCA 实证研究，比较电芯、材料与电池包层级的排放强度，并讨论 AI 在清单整合与过程匹配中的作用。</p>
               <div class="pub-links" aria-label="论文相关链接">
                 <a href="https://doi.org/10.15985/j.cnki.1001-3865.202605062" target="_blank" rel="noopener noreferrer">DOI</a>
-                <a href="https://scholar.google.com/scholar?q=%E7%94%B5%E6%B1%A0%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E8%AF%84%E4%BC%B0%E7%A0%94%E7%A9%B6%E8%BF%9B%E5%B1%95%E4%B8%8E%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%BA%94%E7%94%A8" target="_blank" rel="noopener noreferrer">Google Scholar</a>
               </div>
             </div>
           </article>
@@ -1492,7 +1541,7 @@
               </div>
               <h3 class="pub-title">Dynamic outdoor thermal comfort and activity adaptation in community parks: An AI-based metabolic modeling approach</h3>
               <p class="pub-authors">Shao, Z.; <strong>Guo, Y.</strong>; Wu, J.; et al.</p>
-              <p class="pub-venue">Building and Environment, 2026, 290: 114194.</p>
+              <p class="pub-venue"><strong>Building and Environment</strong>, 2026, 290: 114194.</p>
               <p class="pub-contrib">融合 YOLOv5、DeepSORT 与 SlowFast 的行为识别与微气候监测，构建动态代谢模型，修正 OUT_SET* 依赖静态代谢率的假设。</p>
               <div class="pub-links" aria-label="论文相关链接">
                 <a href="https://doi.org/10.1016/j.buildenv.2025.114194" target="_blank" rel="noopener noreferrer">DOI</a>
@@ -1510,7 +1559,7 @@
               </div>
               <h3 class="pub-title">Concurrent Photocatalytic CO<sub>2</sub> Reduction and 1-Phenylethanol Oxidation Regulated by Chloride Ion-Capped CdS@Zn<sub>x</sub>Cd<sub>1−x</sub>S@ZnS QDs</h3>
               <p class="pub-authors">Yang, H.; Zhang, Z.; <strong>Guo, Y.</strong>; et al.</p>
-              <p class="pub-venue">Advanced Functional Materials, 2025, 2502562.</p>
+              <p class="pub-venue"><strong>Advanced Functional Materials</strong>, 2025, 2502562.</p>
               <p class="pub-contrib">Cl⁻ 配体封端的梯度合金量子点实现 CO₂ 还原与 1-苯乙醇氧化偶联，CO 产率约 75 mmol g⁻¹ h⁻¹、选择性约 70%。</p>
               <div class="pub-links" aria-label="论文相关链接">
                 <a href="https://doi.org/10.1002/adfm.202502562" target="_blank" rel="noopener noreferrer">DOI</a>
@@ -1528,7 +1577,7 @@
               </div>
               <h3 class="pub-title">Dual-ligand engineering of gradient-alloyed quantum dots: Optimizing of charge carrier separation and photocatalytic hydrogen evolution</h3>
               <p class="pub-authors">Zhang, Z.; Yang, H.; Chen, X.; Ye, C.; <strong>Guo, Y.</strong>; et al.</p>
-              <p class="pub-venue">International Journal of Hydrogen Energy, 2025, 172: 151303.</p>
+              <p class="pub-venue"><strong>International Journal of Hydrogen Energy</strong>, 2025, 172: 151303.</p>
               <p class="pub-contrib">以双配体调控梯度合金量子点表面，优化电荷分离与传输过程，提升光催化产氢活性。</p>
               <div class="pub-links" aria-label="论文相关链接">
                 <a href="https://doi.org/10.1016/j.ijhydene.2025.151303" target="_blank" rel="noopener noreferrer">DOI</a>
@@ -1546,7 +1595,7 @@
               </div>
               <h3 class="pub-title">Value-added conversion of lignin based on inorganic−organic dual-ligand-regulated CdSe@CdS nanorods</h3>
               <p class="pub-authors">Gan, Q.; Yang, H.; Zhang, Z.; Liu, J.; <strong>Guo, Y.</strong>; et al.</p>
-              <p class="pub-venue">Surfaces and Interfaces, 2025, 61: 106123.</p>
+              <p class="pub-venue"><strong>Surfaces and Interfaces</strong>, 2025, 61: 106123.</p>
               <p class="pub-contrib">用 MPA 与 PF₆⁻ 双配体调控 CdSe@CdS 纳米棒表面，平衡氧化与还原速率，实现木质素向高值芳香产物转化。</p>
               <div class="pub-links" aria-label="论文相关链接">
                 <a href="https://doi.org/10.1016/j.surfin.2025.106123" target="_blank" rel="noopener noreferrer">DOI</a>
@@ -1564,7 +1613,7 @@
               </div>
               <h3 class="pub-title">Highly Efficient and Stable Potassium-Doped g-C<sub>3</sub>N<sub>4</sub>/Zn<sub>0.5</sub>Cd<sub>0.5</sub>S Quantum Dot Heterojunction Photocatalyst for Hydrogen Evolution</h3>
               <p class="pub-authors">Ye, C.; Guo, P.; Chen, X.; Zhang, Z.; <strong>Guo, Y.</strong>; et al.</p>
-              <p class="pub-venue">Battery Energy, 2025, 4: e20240033.</p>
+              <p class="pub-venue"><strong>Battery Energy</strong>, 2025, 4: e20240033.</p>
               <p class="pub-contrib">构建 K⁺ 掺杂 g-C₃N₄ 与 Zn₀.₅Cd₀.₅S 量子点的 Ⅱ 型异质结，改善电荷分离与光催化产氢稳定性。</p>
               <div class="pub-links" aria-label="论文相关链接">
                 <a href="https://doi.org/10.1002/bte2.20240033" target="_blank" rel="noopener noreferrer">DOI</a>
@@ -1582,7 +1631,7 @@
               </div>
               <h3 class="pub-title">Inorganic–Organic Dual-Ligand-Regulated Photocatalysis of CdS@Zn<sub>x</sub>Cd<sub>1−x</sub>S@ZnS Quantum Dots for Lignin Valorization</h3>
               <p class="pub-authors"><strong>Guo, Y.</strong>; Chen, X.; Liu, Y.; et al.</p>
-              <p class="pub-venue">ACS Applied Materials &amp; Interfaces, 2024, 16(10): 12624–12636.</p>
+              <p class="pub-venue"><strong>ACS Applied Materials &amp; Interfaces</strong>, 2024, 16(10): 12624–12636.</p>
               <p class="pub-contrib">以 PF₆⁻ 与 MPA 双配体修饰量子点表面，协同调控氧化还原速率，2-苯氧基-1-苯乙醇转化率达 99%。</p>
               <div class="pub-links" aria-label="论文相关链接">
                 <a href="https://doi.org/10.1021/acsami.3c18957" target="_blank" rel="noopener noreferrer">DOI</a>
@@ -1600,7 +1649,7 @@
               </div>
               <h3 class="pub-title">Elemental Doping Tailoring Photocatalytic Hydrogen Evolution of InP/ZnSeS/ZnS Quantum Dots</h3>
               <p class="pub-authors">Chen, X.; <strong>Guo, Y.</strong>; Li, J.; et al.</p>
-              <p class="pub-venue">Chemical Engineering Journal, 2024, 496: 153947.</p>
+              <p class="pub-venue"><strong>Chemical Engineering Journal</strong>, 2024, 496: 153947.</p>
               <p class="pub-contrib">通过元素掺杂调控 InP/ZnSeS/ZnS 量子点的能级结构与界面缺陷，抑制载流子复合，提升产氢性能。</p>
               <div class="pub-links" aria-label="论文相关链接">
                 <a href="https://doi.org/10.1016/j.cej.2024.153947" target="_blank" rel="noopener noreferrer">DOI</a>
@@ -1618,7 +1667,7 @@
               </div>
               <h3 class="pub-title">Visible light-induced PET degradation using red Cd<sub>x</sub>Zn<sub>1−x</sub>Se<sub>y</sub>S<sub>1−y</sub> quantum dots capped with two different ligands under varying pH conditions</h3>
               <p class="pub-authors">Guo, P.; Ye, C.; <strong>Guo, Y.</strong>; et al.</p>
-              <p class="pub-venue">Journal of Environmental Chemical Engineering, 2024, 12: 112170.</p>
+              <p class="pub-venue"><strong>Journal of Environmental Chemical Engineering</strong>, 2024, 12: 112170.</p>
               <p class="pub-contrib">比较两种配体封端的红色量子点在不同 pH 下对 PET 的可见光降解效果，为塑料光解提供器件与条件依据。</p>
               <div class="pub-links" aria-label="论文相关链接">
                 <a href="https://doi.org/10.1016/j.jece.2024.112170" target="_blank" rel="noopener noreferrer">DOI</a>
@@ -1636,7 +1685,7 @@
               </div>
               <h3 class="pub-title">Improving the Infrared Photodetector Performance of PbS Nanocrystal Superlattice through Ligand Optimization</h3>
               <p class="pub-authors">Chen, Z.; Ma, T.; Luo, H.; <strong>Guo, Y.</strong>; et al.</p>
-              <p class="pub-venue">The Journal of Physical Chemistry C, 2024, 128: 11933–11941.</p>
+              <p class="pub-venue"><strong>The Journal of Physical Chemistry C</strong>, 2024, 128: 11933–11941.</p>
               <p class="pub-contrib">通过 EDA 配体交换缩短 PbS 量子点间距、提升超晶格有序度，提高红外探测器的响应度与比探测率。</p>
               <div class="pub-links" aria-label="论文相关链接">
                 <a href="https://doi.org/10.1021/acs.jpcc.4c03174" target="_blank" rel="noopener noreferrer">DOI</a>
@@ -1654,7 +1703,7 @@
               </div>
               <h3 class="pub-title">Gradient Alloyed Quantum Dots for Photocatalytic Lignin Valorization via Proton Coupled Electron Transfer</h3>
               <p class="pub-authors">Liu, Y.; <strong>Guo, Y.</strong>; Lin, B.; et al.</p>
-              <p class="pub-venue">ACS Applied Nano Materials, 2023, 6: 6614–6626.</p>
+              <p class="pub-venue"><strong>ACS Applied Nano Materials</strong>, 2023, 6: 6614–6626.</p>
               <p class="pub-contrib">以梯度合金量子点配合质子给体，经质子耦合电子转移（PCET）断裂木质素 β-O-4 键，苯酚与苯乙酮产率分别达 70% 与 65%。</p>
               <div class="pub-links" aria-label="论文相关链接">
                 <a href="https://doi.org/10.1021/acsanm.3c00316" target="_blank" rel="noopener noreferrer">DOI</a>
@@ -1676,7 +1725,7 @@
             <p class="eyebrow"><span class="eyebrow-index">02</span> Patents</p>
             <h2 id="patents-title">发明专利</h2>
           </div>
-          <p class="section-note">3 项 · 均为发明专利申请（已公布）· 可在 Google Patents 检索</p>
+          <p class="section-note">3 项 · 1 项已授权 · 可在 Google Patents 检索</p>
         </div>
 
         <div class="patent-list">
@@ -1685,15 +1734,15 @@
             <div>
               <div class="patent-top">
                 <span class="tag">发明专利</span>
-                <span class="patent-status">申请公布</span>
+                <span class="patent-status is-granted">已授权</span>
                 <span class="patent-status">第 2 发明人</span>
               </div>
               <h3 class="patent-title">一种基于知识图谱的电子产品碳足迹快速测算方法</h3>
-              <p class="patent-meta">中山大学 · 申请号 202611046895.1（2026-07-15）· 公布号 CN 122573492 A（2026-08-14）</p>
+              <p class="patent-meta">中山大学 · 申请号 202611046895.1（2026-07-15）· 授权公告号 CN 122573492 B（2026-09-04）</p>
               <p class="patent-meta">发明人：陈绍晴、郭钰东、吴俊良、梁雨晗、李峥</p>
               <p class="patent-desc">设定测算任务与边界约束图，对多源数据标准化后构建知识图谱，识别缺失数据并按程度分级填补、匹配排放因子，最终完成碳足迹计算与质量校验，提高建模效率与数据一致性。</p>
               <div class="patent-links" aria-label="专利相关链接">
-                <a href="https://patents.google.com/patent/CN122573492A/zh" target="_blank" rel="noopener noreferrer">Google Patents</a>
+                <a href="https://patents.google.com/patent/CN122573492B/zh" target="_blank" rel="noopener noreferrer">Google Patents</a>
               </div>
             </div>
           </article>
@@ -1737,22 +1786,18 @@
       </div>
     </section>
 
-    <!-- ==================== 经历 ==================== -->
+    <!-- ==================== 教育经历 ==================== -->
     <section class="section" id="experience" aria-labelledby="experience-title">
       <div class="wrap">
         <div class="section-head">
           <div>
-            <p class="eyebrow"><span class="eyebrow-index">03</span> Experience</p>
-            <h2 id="experience-title">经历</h2>
+            <p class="eyebrow"><span class="eyebrow-index">03</span> Education</p>
+            <h2 id="experience-title">教育经历</h2>
           </div>
-          <p class="section-note">教育背景 · 科研项目 · 工程实践</p>
+          <p class="section-note">2016 — 至今</p>
         </div>
 
         <div class="experience-block">
-          <div class="subhead">
-            <h3>教育经历</h3>
-            <span>Education</span>
-          </div>
           <div class="timeline">
             <article class="timeline-item">
               <div class="timeline-date">2024.09 — 至今</div>
@@ -1767,7 +1812,7 @@
               <div class="timeline-date">2021.09 — 2024.06</div>
               <div>
                 <p class="timeline-kicker">专业型硕士研究生</p>
-                <h4 class="timeline-title">华南师范大学 · 半导体科学与技术学院</h4>
+                <h4 class="timeline-title">华南师范大学 · 半导体科学与技术学院<span class="timeline-note">该学院现已并入电子科学与工程学院（微电子学院）</span></h4>
                 <p class="timeline-place">电子信息</p>
               </div>
             </article>
@@ -1783,62 +1828,6 @@
           </div>
         </div>
 
-        <div class="experience-block">
-          <div class="subhead">
-            <h3>项目经历</h3>
-            <span>Projects</span>
-          </div>
-          <div class="timeline">
-            <article class="timeline-item">
-              <div class="timeline-date">2026.04 — 至今</div>
-              <div>
-                <p class="timeline-kicker">博士项目 · 发明专利已公布</p>
-                <h4 class="timeline-title">基于知识图谱的电池生命周期清单智能建模与环境影响评估系统</h4>
-                <ul class="timeline-bullets">
-                  <li>搭建 DEM → KGM → EIM 端到端框架，打通 LCI 数据标准化、知识图谱构建与 LCIA 计算。</li>
-                  <li>构建 11 类核心实体的电池 LCI 知识图谱，比较 4 类 KGE 模型，并融合词法与语义检索完成背景过程匹配。</li>
-                  <li>构建“结构 + 数值”两层 Monte Carlo 不确定性分析，结合 Morris 与 Sobol 开展全局敏感性分析。</li>
-                </ul>
-              </div>
-            </article>
-
-            <article class="timeline-item">
-              <div class="timeline-date">2025.12 — 2026.06</div>
-              <div>
-                <p class="timeline-kicker">博士项目 · 论文已发表</p>
-                <h4 class="timeline-title">电池生命周期环境影响评估文献数据挖掘与跨研究分析</h4>
-                <ul class="timeline-bullets">
-                  <li>基于 PRISMA 框架设计 Scopus 与 Web of Science 检索策略，从 3951 篇文献筛选形成 226 篇研究数据集。</li>
-                  <li>设计 6 类核心字段 Schema，结合 Prompt 与 Elicit 完成非结构化文献信息抽取。</li>
-                </ul>
-              </div>
-            </article>
-
-            <article class="timeline-item">
-              <div class="timeline-date">2024.06 — 至今</div>
-              <div>
-                <p class="timeline-kicker">国家重点研发计划 · 课题秘书</p>
-                <h4 class="timeline-title">国家重点研发计划项目管理与组织协调</h4>
-                <ul class="timeline-bullets">
-                  <li>协助课题负责人开展日常组织与进度管理，跟踪关键节点与交付要求。</li>
-                  <li>协调课题负责人、任务负责人及参与成员之间的信息传递与材料提交。</li>
-                </ul>
-              </div>
-            </article>
-
-            <article class="timeline-item">
-              <div class="timeline-date">2022.12 — 2023.04</div>
-              <div>
-                <p class="timeline-kicker">工程实践 · 独立开发</p>
-                <h4 class="timeline-title">英文信息化网站全栈开发</h4>
-                <ul class="timeline-bullets">
-                  <li>基于 Vue3 + Composition API + Vue Router 完成响应式前端页面与交互设计。</li>
-                  <li>使用 Node.js + Express 设计 REST API，MySQL 构建数据模型，并在 Linux + Nginx 环境完成部署。</li>
-                </ul>
-              </div>
-            </article>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -1847,152 +1836,60 @@
       <div class="wrap">
         <div class="section-head">
           <div>
-            <p class="eyebrow"><span class="eyebrow-index">04</span> Outputs</p>
-            <h2 id="outputs-title">荣誉与技能</h2>
+            <p class="eyebrow"><span class="eyebrow-index">04</span> Skills &amp; Awards</p>
+            <h2 id="outputs-title">技能与竞赛</h2>
           </div>
-          <p class="section-note">关键竞赛 · 荣誉 · 证书 · 技能</p>
+          <p class="section-note">证书 · 竞赛与荣誉</p>
         </div>
 
         <div class="output-grid">
 
           <article class="output-card output-card--wide">
-            <div class="output-top">
-              <span class="output-type">证书</span>
-              <span class="output-count">9 项</span>
+            <div class="output-split">
+              <div class="output-col">
+                <div class="output-top">
+                  <span class="output-type">证书</span>
+                  <span class="output-count">3 项</span>
+                </div>
+                <ul class="record-list">
+                  <li>
+                    <div><p class="record-title">大学英语六级</p></div>
+                  </li>
+                  <li>
+                    <div>
+                      <p class="record-title">软件设计师（中级）</p>
+                      <span class="record-meta">计算机技术与软件专业技术资格（水平）考试</span>
+                    </div>
+                  </li>
+                  <li>
+                    <div>
+                      <p class="record-title">全国计算机等级考试四级</p>
+                      <span class="record-meta">网络工程师</span>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+              <div class="output-col">
+                <div class="output-top">
+                  <span class="output-type">荣誉奖励</span>
+                  <span class="output-count">2 项</span>
+                </div>
+                <ul class="record-list">
+                  <li>
+                    <div>
+                      <p class="record-title">金种子项目结题</p>
+                      <span class="record-meta">《基于新型量子点近红外探测器的自动驾驶系统设计》</span>
+                    </div>
+                  </li>
+                  <li>
+                    <div><p class="record-title">第十三届蓝桥杯 C/C++ 广东赛区二等奖</p></div>
+                  </li>
+                </ul>
+              </div>
             </div>
-            <h3 class="output-title">技能证书</h3>
-            <ul class="record-list record-list--two">
-              <li>
-                <span class="record-year">CET-4</span>
-                <div><p class="record-title">大学英语四级</p></div>
-              </li>
-              <li>
-                <span class="record-year">CET-6</span>
-                <div><p class="record-title">大学英语六级</p></div>
-              </li>
-              <li>
-                <span class="record-year">软考</span>
-                <div>
-                  <p class="record-title">软件设计师（中级）</p>
-                  <span class="record-meta">计算机技术与软件专业技术资格（水平）考试</span>
-                </div>
-              </li>
-              <li>
-                <span class="record-year">软考</span>
-                <div><p class="record-title">程序员（初级）</p></div>
-              </li>
-              <li>
-                <span class="record-year">等级</span>
-                <div>
-                  <p class="record-title">全国计算机等级考试二级</p>
-                  <span class="record-meta">C 语言程序设计</span>
-                </div>
-              </li>
-              <li>
-                <span class="record-year">等级</span>
-                <div>
-                  <p class="record-title">全国计算机等级考试三级</p>
-                  <span class="record-meta">网络技术</span>
-                </div>
-              </li>
-              <li>
-                <span class="record-year">等级</span>
-                <div>
-                  <p class="record-title">全国计算机等级考试四级</p>
-                  <span class="record-meta">网络工程师</span>
-                </div>
-              </li>
-              <li>
-                <span class="record-year">行业</span>
-                <div><p class="record-title">工业互联网平台开发工程师（初级）</p></div>
-              </li>
-              <li>
-                <span class="record-year">普通话</span>
-                <div><p class="record-title">普通话水平测试 二级甲等</p></div>
-              </li>
-            </ul>
           </article>
 
-          <article class="output-card output-card--wide">
-            <div class="output-top">
-              <span class="output-type">荣誉奖励</span>
-              <span class="output-count">6 项</span>
-            </div>
-            <h3 class="output-title">关键竞赛与荣誉</h3>
-            <ul class="record-list record-list--two">
-              <li>
-                <span class="record-year">2023.07</span>
-                <div>
-                  <p class="record-title">金种子项目结题</p>
-                  <span class="record-meta">《基于新型量子点近红外探测器的自动驾驶系统设计》</span>
-                </div>
-              </li>
-              <li>
-                <span class="record-year">2023.03</span>
-                <div>
-                  <p class="record-title">研究生学业奖学金硕士一等奖</p>
-                  <span class="record-meta">华南师范大学 · 2022 年度</span>
-                </div>
-              </li>
-              <li>
-                <span class="record-year">2023.03</span>
-                <div>
-                  <p class="record-title">第十届“挑战杯”课外学术科技作品二等奖</p>
-                  <span class="record-meta">“夜鹰之眼”——基于量子点超晶格近红外探测器的自动驾驶系统设计</span>
-                </div>
-              </li>
-              <li>
-                <span class="record-year">2022.05</span>
-                <div><p class="record-title">第十三届蓝桥杯 C/C++ 广东赛区二等奖</p></div>
-              </li>
-              <li>
-                <span class="record-year">2019.05</span>
-                <div>
-                  <p class="record-title">国家级大学生创新创业训练计划结题</p>
-                  <span class="record-meta">高性能氮化硼纳米烯—迈迪森化工有限责任公司</span>
-                </div>
-              </li>
-              <li>
-                <span class="record-year">2018.06</span>
-                <div><p class="record-title">第四届“互联网+”大学生创新创业大赛银奖</p></div>
-              </li>
-            </ul>
-          </article>
-
-          <article class="output-card output-card--wide">
-            <div class="output-top">
-              <span class="output-type">专业技能</span>
-              <span class="output-count">6 组</span>
-            </div>
-            <h3 class="output-title">工具与方法</h3>
-            <div class="skill-groups">
-              <div class="skill-group">
-                <span class="skill-label">编程与数据</span>
-                <p>Python · PyTorch · NumPy · pandas · C++（STL）· Linux · Docker</p>
-              </div>
-              <div class="skill-group">
-                <span class="skill-label">环境模型</span>
-                <p>Brightway · ecoinvent · LCI / LCIA · Monte Carlo · Morris / Sobol</p>
-              </div>
-              <div class="skill-group">
-                <span class="skill-label">知识工程</span>
-                <p>Neo4j · SQLite · TransE / DistMult / ComplEx / RESCAL · RapidFuzz · SentenceTransformer</p>
-              </div>
-              <div class="skill-group">
-                <span class="skill-label">AI 与开发</span>
-                <p>LLM · RAG · SFT · LoRA · vLLM · llama_factory · Claude Code / Codex</p>
-              </div>
-              <div class="skill-group">
-                <span class="skill-label">全栈</span>
-                <p>Vue3 · Node.js · Express · MySQL · Nginx</p>
-              </div>
-              <div class="skill-group">
-                <span class="skill-label">语言</span>
-                <p>英语文献阅读与写作 · CET-4 / CET-6</p>
-              </div>
-            </div>
-          </article>
-        </div>
+                  </div>
       </div>
     </section>
 
@@ -2001,14 +1898,17 @@
       <div class="wrap">
         <div class="contact-card">
           <div>
-            <p class="eyebrow"><span class="eyebrow-index">05</span> Contact</p>
-            <h2 id="contact-title">保持联系</h2>
-            <p>欢迎围绕生命周期评价、电池碳足迹、知识图谱与环境影响评估等方向交流合作。</p>
+            <p class="eyebrow">Contact</p>
+            <h2 id="contact-title">联系方式</h2>
+            <p>欢迎交流合作。</p>
           </div>
           <div class="contact-actions">
-            <a class="btn" href="mailto:kakusannnn@163.com">kakusannnn@163.com <span aria-hidden="true">↗</span></a>
-            <a class="contact-link" href="https://www.researchgate.net/profile/Guo-Yudong" target="_blank" rel="noopener noreferrer">ResearchGate ↗</a>
-            <p class="contact-note">期待你的来信。</p>
+            <button class="btn btn-copy" type="button" data-copy="kakusannnn@163.com">
+              kakusannnn@163.com<span class="copy-hint">复制</span>
+            </button>
+            <button class="btn btn-copy" type="button" data-copy="guoyd8@mail2.sysu.edu.cn">
+              guoyd8@mail2.sysu.edu.cn<span class="copy-hint">复制</span>
+            </button>
           </div>
         </div>
       </div>
@@ -2017,8 +1917,7 @@
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <p>© <span id="year">2026</span> 郭钰东</p>
-      <p>Static site · Hosted on GitHub Pages</p>
+      <p>© <span id="year">2026</span> ASTRO GYD</p>
     </div>
   </footer>
 
@@ -2127,6 +2026,37 @@
           observer.observe(section);
         });
       }
+
+      Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (button) {
+        button.addEventListener('click', function () {
+          var text = button.getAttribute('data-copy');
+          var hint = button.querySelector('.copy-hint');
+          var label = hint ? hint.textContent : '';
+
+          function done() {
+            if (!hint) return;
+            hint.textContent = '已复制';
+            window.setTimeout(function () { hint.textContent = label; }, 1500);
+          }
+
+          function fallback() {
+            var area = document.createElement('textarea');
+            area.value = text;
+            area.style.position = 'fixed';
+            area.style.opacity = '0';
+            document.body.appendChild(area);
+            area.select();
+            try { document.execCommand('copy'); done(); } catch (err) { /* 忽略 */ }
+            document.body.removeChild(area);
+          }
+
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done, fallback);
+          } else {
+            fallback();
+          }
+        });
+      });
     })();
   </script>
 </body>
