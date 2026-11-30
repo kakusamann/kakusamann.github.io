@@ -1199,6 +1199,21 @@
 
     .footer-inner p { margin: 0; }
 
+    .footer-views {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 5px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .footer-views[hidden] { display: none; }
+
+    .footer-views b {
+      font-weight: 500;
+      color: var(--accent);
+      letter-spacing: .04em;
+    }
+
     /* ---------- Entrance ---------- */
 
     @media (prefers-reduced-motion: no-preference) {
@@ -1917,6 +1932,7 @@
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <p>© <span id="year">2026</span> ASTRO GYD</p>
+      <p class="footer-views" id="footer-views" hidden title="本站累计页面访问量">访问 <b id="visit-count">0</b> 次</p>
     </div>
   </footer>
 
@@ -1962,6 +1978,48 @@
 
       var year = document.getElementById('year');
       if (year) year.textContent = new Date().getFullYear();
+
+      var visitCount = document.getElementById('visit-count');
+      var visitWrap = document.getElementById('footer-views');
+
+      if (visitCount && visitWrap && window.fetch) {
+        var counterEndpoint = 'https://abacus.jasoncameron.dev/hit/kakusamann-github-io/home';
+        var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        var showViews = function (value) {
+          visitWrap.hidden = false;
+          var text = value.toLocaleString('en-US');
+          if (calm) {
+            visitCount.textContent = text;
+            return;
+          }
+          var started = null;
+          var settled = false;
+          var frame = function (now) {
+            if (started === null) started = now;
+            var t = Math.min(1, (now - started) / 900);
+            var eased = 1 - Math.pow(1 - t, 3);
+            visitCount.textContent = Math.round(value * eased).toLocaleString('en-US');
+            if (t < 1) {
+              window.requestAnimationFrame(frame);
+            } else {
+              settled = true;
+            }
+          };
+          window.requestAnimationFrame(frame);
+          /* 动画帧被节流时兜底，确保最终显示真实数字 */
+          window.setTimeout(function () {
+            if (!settled) visitCount.textContent = text;
+          }, 1400);
+        };
+
+        fetch(counterEndpoint, { cache: 'no-store' })
+          .then(function (response) { return response.ok ? response.json() : null; })
+          .then(function (data) {
+            if (data && typeof data.value === 'number') showViews(data.value);
+          })
+          .catch(function () { /* 计数服务不可用时保持隐藏，不显示虚假数字 */ });
+      }
 
       var filters = Array.prototype.slice.call(document.querySelectorAll('.filter'));
       var pubs = Array.prototype.slice.call(document.querySelectorAll('.pub'));
